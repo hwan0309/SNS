@@ -1,7 +1,7 @@
-import { useCount, useCountStor } from "@/sotre/count";
+import { useCountStore } from "@/store/count";
 
 export default function Viewer() {
-  const count = useCount();
+  const { count } = useCountStore();
 
   return <div>{count}</div>;
 }

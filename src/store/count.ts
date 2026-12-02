@@ -8,7 +8,7 @@ type Store = {
   };
 };
 
-export const useCountStor = create<Store>((set, get) => ({
+export const useCountStore = create<Store>((set, get) => ({
   count: 0,
   actions: {
     increase: () => {
@@ -25,15 +25,15 @@ export const useCountStor = create<Store>((set, get) => ({
 }));
 
 export const useCount = () => {
-  return useCountStor((store) => store.count);
+  return useCountStore((store) => store.count);
 };
 
 export const useIncreaseCount = () => {
-  const increase = useCountStor((store) => store.actions.increase);
+  const increase = useCountStore((store) => store.actions.increase);
   return increase;
 };
 
 export const useDecreaseCount = () => {
-  const decrease = useCountStor((store) => store.actions.decrease);
+  const decrease = useCountStore((store) => store.actions.decrease);
   return decrease;
 };
