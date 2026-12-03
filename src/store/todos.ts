@@ -8,6 +8,7 @@ const initialState: {
 } = {
   todos: [],
 };
+
 const useTodosStore = create(
   immer(
     combine(initialState, (set) => ({
@@ -20,8 +21,27 @@ const useTodosStore = create(
             });
           });
         },
-        deleteTodo: () => {},
+        deleteTodo: (targetId: number) => {
+          set((state) => {
+            state.todos = state.todos.filter((todo) => todo.id !== targetId);
+          });
+        },
       },
     })),
   ),
 );
+
+export const useTodos = () => {
+  const todos = useTodosStore((store) => store.todos);
+  return todos;
+};
+
+export const useCreateTodo = () => {
+  const createTodo = useTodosStore((store) => store.actions.createTodo);
+  return createTodo;
+};
+
+export const useDeleteTodo = () => {
+  const deleteTodo = useTodosStore((store) => store.actions.deleteTodo);
+  return deleteTodo;
+};
