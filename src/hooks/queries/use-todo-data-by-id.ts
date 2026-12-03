@@ -6,7 +6,7 @@ export function useTodoDataById(id: number) {
     queryFn: () => fetchTodoById(id),
     queryKey: ["todos", id],
 
-    staleTime: 5000,
+    // staleTime: 0,
 
     // refetchOnMount: false,
     // refetchOnWindowFocus: false,
