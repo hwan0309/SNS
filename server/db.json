@@ -3,7 +3,7 @@
     {
       "id": "1",
       "content": "Todo 1",
-      "isDone": true
+      "isDone": false
     },
     {
       "content": "123",
@@ -14,6 +14,11 @@
       "content": "456",
       "isDone": false,
       "id": "3AGAL2KNcJk"
+    },
+    {
+      "content": "qwer",
+      "isDone": false,
+      "id": "oQeRTzufO4A"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
