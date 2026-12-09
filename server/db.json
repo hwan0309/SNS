@@ -4,6 +4,16 @@
       "id": "1",
       "content": "Todo 1",
       "isDone": true
+    },
+    {
+      "content": "123",
+      "isDone": false,
+      "id": "TPbSxkVGF2E"
+    },
+    {
+      "content": "456",
+      "isDone": false,
+      "id": "3AGAL2KNcJk"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
