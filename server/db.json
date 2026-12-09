@@ -39,6 +39,11 @@
       "content": "345",
       "isDone": false,
       "id": "Se6nZYmL6-I"
+    },
+    {
+      "content": "견과류",
+      "isDone": false,
+      "id": "e6-ioUCmObw"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
