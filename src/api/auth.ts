@@ -1,5 +1,4 @@
-import supabse from "@/lib/supabse";
-import supabase from "@/lib/supabse";
+import supabse, { supabase } from "@/lib/supabse";
 
 export default async function signUp({
   email,
@@ -13,6 +12,21 @@ export default async function signUp({
     password,
   });
 
+  if (error) throw error;
+  return data;
+}
+
+export async function signInWithPassword({
+  email,
+  password,
+}: {
+  email: string;
+  password: string;
+}) {
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  });
   if (error) throw error;
   return data;
 }
