@@ -1,35 +1,11 @@
-import "./App.css";
+import { Button } from "@/components/ui/button";
 
-import { Outlet, Route, Routes } from "react-router";
-import IndexPage from "./pages/index-pages";
-import SignInPage from "./pages/sign-in-page";
-import SignUpPage from "./pages/sign-up-pages";
-import CounterPage from "./pages/counter-page";
-import TodoListPage from "./pages/todo-list-page";
-import TodoDetailPage from "./pages/todo-detail-page";
-
-function AuthLayout() {
+export default function App() {
   return (
-    <div>
-      <header>Auth</header>
-      <Outlet />
+    <div className="p-4">
+      <h1 className="text-2xl">ex</h1>
+      <Button>버튼 테스트</Button>
+      <Button variant={"destructive"}>버튼 테스트</Button>
     </div>
   );
 }
-
-function App() {
-  return (
-    <Routes>
-      <Route path="/" element={<IndexPage />} />
-      <Route path="/counter" element={<CounterPage />} />
-      <Route path="/todolist" element={<TodoListPage />} />
-      <Route path="/todolist/:id" element={<TodoDetailPage />} />
-      <Route element={<AuthLayout />}>
-        <Route path="/sign-in" element={<SignInPage />} />
-        <Route path="/sign-up" element={<SignUpPage />} />
-      </Route>
-    </Routes>
-  );
-}
-
-export default App;
