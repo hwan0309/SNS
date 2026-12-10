@@ -4,6 +4,8 @@ import { useSignInWithPassword } from "@/hooks/mutations/use-sign-in-with-passwo
 import { useState } from "react";
 import { Link } from "react-router";
 
+import gitHubLogo from "@/assets/github-mark.svg";
+
 export default function SignInPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -39,9 +41,13 @@ export default function SignInPage() {
           placeholder="password"
         />
       </div>
-      <div>
+      <div className="flex flex-col gap-2">
         <Button onClick={handleSignInWithPasswordClick} className="w-full">
           로그인
+        </Button>
+        <Button className="w-full" variant={"outline"}>
+          <img src={gitHubLogo} className="h-4 w-4" />
+          GitHub 계정 로그인
         </Button>
       </div>
       <div>
