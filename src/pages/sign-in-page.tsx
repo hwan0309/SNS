@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 
 import gitHubLogo from "@/assets/github-mark.svg";
+import kakaoLogo from "@/assets/kakao-mark.png";
 import { useSignInWithOAuth } from "@/hooks/mutations/use-sign-in-with-oauth";
 
 export default function SignInPage() {
@@ -29,6 +30,10 @@ export default function SignInPage() {
     signInWithOAuth("github");
   };
 
+  const handleSignInWIthKakaoClick = () => {
+    signInWithOAuth("kakao");
+  };
+
   return (
     <div className="flex flex-col gap-8">
       <div className="text-xl font-bold">로그인</div>
@@ -51,6 +56,14 @@ export default function SignInPage() {
       <div className="flex flex-col gap-2">
         <Button onClick={handleSignInWithPasswordClick} className="w-full">
           로그인
+        </Button>
+        <Button
+          onClick={handleSignInWIthKakaoClick}
+          className="w-full"
+          variant={"outline"}
+        >
+          <img src={kakaoLogo} className="h-5 w-5" />
+          KaKao 계정 로그인
         </Button>
         <Button
           onClick={handleSignInWithGitHubClick}
