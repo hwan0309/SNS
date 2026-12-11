@@ -1,7 +1,7 @@
 import { supabase } from "@/lib/supabse";
 import type { Provider } from "@supabase/supabase-js";
 
-export default async function signUp({
+export async function signUp({
   email,
   password,
 }: {

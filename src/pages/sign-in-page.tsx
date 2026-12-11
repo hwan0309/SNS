@@ -94,7 +94,7 @@ export default function SignInPage() {
         </Button>
       </div>
       <div>
-        <Link className="text-muted-foreground hover:underline" to={"/sign-in"}>
+        <Link className="text-muted-foreground hover:underline" to={"/sign-up"}>
           혹시 계정이 없으신가요?
         </Link>
       </div>
