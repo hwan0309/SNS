@@ -8,6 +8,7 @@ import gitHubLogo from "@/assets/github-mark.svg";
 import kakaoLogo from "@/assets/kakao-mark.png";
 import { useSignInWithOAuth } from "@/hooks/mutations/use-sign-in-with-oauth";
 import { toast } from "sonner";
+import { generateErrorMessage } from "@/lib/error";
 
 export default function SignInPage() {
   const [email, setEmail] = useState("");
@@ -15,7 +16,9 @@ export default function SignInPage() {
 
   const { mutate: signInWithPassword } = useSignInWithPassword({
     onError: (error) => {
-      toast.error(error.message, {
+      const message = generateErrorMessage(error);
+
+      toast.error(message, {
         position: "top-center",
       });
 
@@ -23,7 +26,14 @@ export default function SignInPage() {
     },
   });
 
-  const { mutate: signInWithOAuth } = useSignInWithOAuth();
+  const { mutate: signInWithOAuth } = useSignInWithOAuth({
+    onError: (error) => {
+      const message = generateErrorMessage(error);
+      toast.error(message, {
+        position: "top-center",
+      });
+    },
+  });
 
   const handleSignInWithPasswordClick = () => {
     if (email.trim() === "") return;
