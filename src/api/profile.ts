@@ -10,3 +10,10 @@ export async function fetchProfile(userId: string) {
   if (error) throw error;
   return data;
 }
+
+export async function createProfile(userId: string) {
+  const { data, error } = await supabase.from("profile").insert({
+    id: userId,
+    nickname: "",
+  });
+}
