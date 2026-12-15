@@ -1,5 +1,5 @@
 import GlobalLoader from "@/components/global-loader";
-import supabase from "@/lib/supabse";
+import supabase from "@/lib/supabase";
 import { useIsSessionLoaded, useSetSession } from "@/store/session";
 import { useEffect, type ReactNode } from "react";
 
