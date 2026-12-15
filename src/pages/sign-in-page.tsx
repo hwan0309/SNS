@@ -106,9 +106,15 @@ export default function SignInPage() {
           GitHub 계정 로그인
         </Button>
       </div>
-      <div>
+      <div className="flex flex-col gap-2">
         <Link className="text-muted-foreground hover:underline" to={"/sign-up"}>
           혹시 계정이 없으신가요?
+        </Link>
+        <Link
+          className="text-muted-foreground hover:underline"
+          to={"/forget-password"}
+        >
+          비밀번호를 잊으셨나요?
         </Link>
       </div>
     </div>
