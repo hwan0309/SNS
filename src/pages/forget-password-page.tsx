@@ -41,6 +41,7 @@ export default function ForgetPasswordPage() {
       </div>
       <Input
         disabled={isRequestPasswordResetEmailPending}
+        type={email}
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         className="py-6"

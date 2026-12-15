@@ -9,7 +9,7 @@ export function useProfileData(userId?: string) {
   const isMine = userId === session?.user.id;
   return useQuery({
     queryKey: QUERY_KEYS.profile.byId(userId!),
-    queryFn: () => async () => {
+    queryFn: async () => {
       try {
         const profile = await fetchProfile(userId!);
         return profile;

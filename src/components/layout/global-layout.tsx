@@ -5,7 +5,7 @@ import defaultAvatar from "@/assets/default-avatar.png";
 
 export default function GlobalLayout() {
   return (
-    <div className="min-h-100vh flex flex-col">
+    <div className="flex min-h-screen flex-col">
       <header className="h-15 border-b">
         <div className="m-auto flex h-full w-full max-w-175 justify-between px-4">
           <Link to={"/"} className="flex items-center gap-2">
