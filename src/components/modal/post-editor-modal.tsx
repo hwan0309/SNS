@@ -22,9 +22,11 @@ export default function PostEditorModal() {
         textareaRef.current.scrollHeight + "px";
     }
   }, [content]);
+
   useEffect(() => {
     if (!isOpen) return;
     textareaRef.current?.focus();
+    setContent("");
   }, [isOpen]);
 
   return (
