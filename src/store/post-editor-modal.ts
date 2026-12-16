@@ -21,7 +21,7 @@ const usePostEditorModalStore = create(
   ),
 );
 
-export const useOpenPostEditorMadal = () => {
+export const useOpenPostEditorModal = () => {
   const open = usePostEditorModalStore((store) => store.actions.open);
   return open;
 };
