@@ -21,7 +21,11 @@ export default function PostEditorModal() {
       textareaRef.current.style.height =
         textareaRef.current.scrollHeight + "px";
     }
-  });
+  }, [content]);
+  useEffect(() => {
+    if (!isOpen) return;
+    textareaRef.current?.focus();
+  }, [isOpen]);
 
   return (
     <Dialog open={isOpen} onOpenChange={handleCloseModal}>
