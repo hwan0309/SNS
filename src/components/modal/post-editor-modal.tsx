@@ -23,6 +23,8 @@ export default function PostEditorModal() {
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   const handleCloseModal = () => {
     close();
   };
@@ -57,7 +59,17 @@ export default function PostEditorModal() {
           className="max-h-125 min-h-25 focus:outline-none"
           placeholder="무슨일이 있었나요?"
         />
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          multiple
+          className="hidden"
+        />
         <Button
+          onClick={() => {
+            fileInputRef.current?.click();
+          }}
           disabled={isCreatePostPending}
           variant={"outline"}
           className="cursor-pointer"
