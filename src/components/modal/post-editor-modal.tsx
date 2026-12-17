@@ -46,6 +46,7 @@ export default function PostEditorModal() {
           close();
         },
       });
+      return;
     }
     close();
   };
