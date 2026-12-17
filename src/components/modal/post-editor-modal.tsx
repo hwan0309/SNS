@@ -41,7 +41,7 @@ export default function PostEditorModal() {
     if (content !== "" || images.length !== 0) {
       openAlertModal({
         title: "게시글 작성이 완료되지 않았습니다.",
-        description: " 이 화면에서 나가면 작성중이던 내용이 사라집니다.",
+        description: "이 화면에서 나가면 작성중이던 내용이 사라집니다.",
         onPositive: () => {
           close();
         },
