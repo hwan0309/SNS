@@ -30,6 +30,16 @@ const useAlertModalStore = create(
         },
       },
     })),
-    { name: "ALertModalStore" },
+    { name: "AlertModalStore" },
   ),
 );
+
+export const useOpenAlertModal = () => {
+  const open = useAlertModalStore((store) => store.actions.open);
+  return open;
+};
+
+export const useAlertModal = () => {
+  const store = useAlertModalStore();
+  return store as typeof store & State;
+};
