@@ -7,6 +7,7 @@ import {
   CarouselContent,
   CarouselItem,
 } from "@/components/ui/carousel";
+import { formatTimeAgo } from "@/lib/time";
 
 export default function PostItem(post: Post) {
   return (
@@ -25,7 +26,7 @@ export default function PostItem(post: Post) {
               {post.author.nickname}
             </div>
             <div className="text-muted-foreground text-sm">
-              {new Date(post.created_at).toLocaleString()}
+              {formatTimeAgo(post.created_at)}
             </div>
           </div>
         </div>
