@@ -6,12 +6,13 @@ import { useEffect } from "react";
 import { useInfinitePostsData } from "@/hooks/queries/use-infinite-posts-data";
 
 export default function PostFeed() {
-  const { data, error, isPending } = useInfinitePostsData();
+  const { data, error, isPending, fetchNextPage, isFetchingNextPage } =
+    useInfinitePostsData();
   const { ref, inView } = useInView();
 
   useEffect(() => {
     if (inView) {
-      //데이터 추가
+      fetchNextPage();
     }
   }, [inView]);
 
@@ -23,6 +24,7 @@ export default function PostFeed() {
       {data.pages.map((page) =>
         page.map((post) => <PostItem key={post.id} {...post} />),
       )}
+      {isFetchingNextPage && <Loader />}
       <div ref={ref}></div>
     </div>
   );
