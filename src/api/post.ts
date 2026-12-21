@@ -65,10 +65,6 @@ export async function createPostWithImages({
   }
 }
 
-updatePost({
-  id: 0,
-  content: "",
-});
 export async function updatePost(post: Partial<PostEntity> & { id: number }) {
   const { data, error } = await supabase
     .from("post")

@@ -8,5 +8,8 @@ export function useCreatePost(callbacks?: UseMutationCallback) {
     onSuccess: () => {
       if (callbacks?.onSuccess) callbacks.onSuccess();
     },
+    onError: (error) => {
+      if (callbacks?.onError) callbacks.onError(error);
+    },
   });
 }
