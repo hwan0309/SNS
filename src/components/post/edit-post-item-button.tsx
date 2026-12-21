@@ -1,10 +1,16 @@
-import { useOpenPostEditorModal } from "@/store/post-editor-modal";
+import { useOpenEditPostModal } from "@/store/post-editor-modal";
 import { Button } from "../ui/button";
+import type { PostEntity } from "@/types";
 
-export default function EditPostItemButton() {
-  const openPostEditorModal = useOpenPostEditorModal();
+export default function EditPostItemButton(props: PostEntity) {
+  const openEditPostModal = useOpenEditPostModal();
+
   const handleButtonClick = () => {
-    openPostEditorModal();
+    openEditPostModal({
+      postId: props.id,
+      content: props.content,
+      imageUrls: props.image_urls,
+    });
   };
 
   return (
