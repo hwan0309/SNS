@@ -7,6 +7,8 @@ import { useProfileData } from "@/hooks/queries/use-profile-data";
 import { useSession } from "@/store/session";
 import defaultAvatar from "@/assets/default-avatar.png";
 import { PopoverClose } from "@radix-ui/react-popover";
+import { Link } from "react-router";
+import { signOut } from "@/api/auth";
 
 export default function ProfileButton() {
   const session = useSession();
@@ -22,13 +24,18 @@ export default function ProfileButton() {
       </PopoverTrigger>
       <PopoverContent className="flex w-40 flex-col p-0">
         <PopoverClose asChild>
-          <div className="hover:bg-muted cursor-pointer px-4 py-3 text-sm">
-            프로필
-          </div>
+          <Link to={`/profile/${session.user.id}`}>
+            <div className="hover:bg-muted cursor-pointer px-4 py-3 text-sm">
+              프로필
+            </div>
+          </Link>
         </PopoverClose>
 
         <PopoverClose asChild>
-          <div className="hover:bg-muted cursor-pointer px-4 py-3 text-sm">
+          <div
+            onClick={signOut}
+            className="hover:bg-muted cursor-pointer px-4 py-3 text-sm"
+          >
             로그아웃
           </div>
         </PopoverClose>
