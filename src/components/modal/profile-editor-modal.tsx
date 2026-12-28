@@ -73,7 +73,9 @@ export default function ProfileEidotrModal() {
                 onClick={() => {
                   if (fileInputRef.current) fileInputRef.current.click();
                 }}
-                src={profile.avatar_url || defaultAvator}
+                src={
+                  avatarImage?.previewUrl || profile.avatar_url || defaultAvator
+                }
                 className="h-20 w-20 cursor-pointer rounded-full object-cover"
               />
             </div>
