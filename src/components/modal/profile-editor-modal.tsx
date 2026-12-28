@@ -38,6 +38,14 @@ export default function ProfileEidotrModal() {
     }
   });
 
+  useEffect(() => {
+    if (isOpen && profile) {
+      setNickname(profile.nickname);
+      setBio(profile.bio);
+      setAvatarImage(null);
+    }
+  }, [profile, isOpen]);
+
   const handleSelectImage = (e: ChangeEvent<HTMLInputElement>) => {
     if (!e.target.files) return;
     const file = e.target.files[0];
@@ -82,12 +90,15 @@ export default function ProfileEidotrModal() {
 
             <div className="flex flex-col gap-2">
               <div className="text-muted-foreground">닉네임</div>
-              <Input />
+              <Input
+                value={nickname}
+                onChange={(e) => setNickname(e.target.value)}
+              />
             </div>
 
             <div className="flex flex-col gap-2">
               <div className="text-muted-foreground">소개</div>
-              <Input />
+              <Input value={bio} onChange={(e) => setBio(e.target.value)} />
             </div>
 
             <Button className="cursor-pointer">수정하기</Button>
