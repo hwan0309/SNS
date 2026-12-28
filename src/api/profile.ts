@@ -1,6 +1,6 @@
 import supabase from "@/lib/supabase";
 import { getRandomNickname } from "@/lib/utils";
-import { deleteImagesInPath } from "./image";
+import { deleteImagesInPath, uploadImage } from "./image";
 
 export async function fetchProfile(userId: string) {
   const { data, error } = await supabase
@@ -28,12 +28,12 @@ export async function createProfile(userId: string) {
 }
 
 export async function updateProfile({
-  useId,
+  userId,
   nickname,
   bio,
   avatarImageFile,
 }: {
-  useId: string;
+  userId: string;
   nickname?: string;
   bio?: string;
   avatarImageFile?: File;
@@ -44,6 +44,14 @@ export async function updateProfile({
   }
 
   // 새로운 아바타 이미지 업로드
+  if (avatarImageFile) {
+    const fileExtension = avatarImageFile.name.split(".").pop() || "webp";
+    const filePath = `${userId}/avatar/${new Date().getTime()}-${crypto.randomUUID()}.${fileExtension}`;
+    await uploadImage({
+      file: avatarImageFile,
+      filePath,
+    });
+  }
 
   // 프로필 테이블
 }
