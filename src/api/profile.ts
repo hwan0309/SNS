@@ -40,7 +40,7 @@ export async function updateProfile({
 }) {
   // 기존 아바타 이미지 삭제
   if (avatarImageFile) {
-    await deleteImagesInPath(`$(userId}/avatar)`);
+    await deleteImagesInPath(`$(userId}/avatar`);
   }
 
   // 새로운 아바타 이미지 업로드
