@@ -8,6 +8,9 @@ import defaultAvator from "@/assets/default-avatar.png";
 import { Input } from "../ui/input";
 import { Button } from "../ui/button";
 import { useProfileEditorModal } from "@/store/profile-editor-modal";
+import { useRef, useState } from "react";
+
+type Image = { file: File; previewUrl: string };
 
 export default function ProfileEidotrModal() {
   const session = useSession();
@@ -23,6 +26,12 @@ export default function ProfileEidotrModal() {
     actions: { close },
   } = store;
 
+  const [avatarImage, setAvatarImage] = useState<Image | null>(null);
+  const [nickname, setNickname] = useState("");
+  const [bio, setBio] = useState("");
+
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   return (
     <Dialog open={isOpen} onOpenChange={close}>
       <DialogContent className="flex flex-col gap-5">
@@ -33,7 +42,16 @@ export default function ProfileEidotrModal() {
           <>
             <div className="flex flex-col gap-2">
               <div className="text-muted-foreground">프로필 이미지</div>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+              />
               <img
+                onClick={() => {
+                  if (fileInputRef.current) fileInputRef.current.click();
+                }}
                 src={profile.avatar_url || defaultAvator}
                 className="h-20 w-20 cursor-pointer rounded-full object-cover"
               />
