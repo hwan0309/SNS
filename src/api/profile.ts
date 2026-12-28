@@ -44,14 +44,28 @@ export async function updateProfile({
   }
 
   // 새로운 아바타 이미지 업로드
+  let newAvatarImageUrl;
   if (avatarImageFile) {
     const fileExtension = avatarImageFile.name.split(".").pop() || "webp";
     const filePath = `${userId}/avatar/${new Date().getTime()}-${crypto.randomUUID()}.${fileExtension}`;
-    await uploadImage({
+    newAvatarImageUrl = await uploadImage({
       file: avatarImageFile,
       filePath,
     });
   }
 
   // 프로필 테이블
+  const { data, error } = await supabase
+    .from("profile")
+    .update({
+      nickname,
+      bio,
+      avatar_url: newAvatarImageUrl,
+    })
+    .eq("id", userId)
+    .select()
+    .single();
+
+  if (error) throw error;
+  return data;
 }
